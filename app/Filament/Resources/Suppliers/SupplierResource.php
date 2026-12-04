@@ -7,6 +7,7 @@ namespace App\Filament\Resources\Suppliers;
 use App\Filament\Resources\Suppliers\Pages\CreateSupplier;
 use App\Filament\Resources\Suppliers\Pages\EditSupplier;
 use App\Filament\Resources\Suppliers\Pages\ListSuppliers;
+use App\Filament\Resources\Suppliers\RelationManagers\ProductsRelationManager;
 use App\Models\Supplier;
 use App\Modules\Suppliers\Application\ChangeSupplierState;
 use App\Modules\Suppliers\Domain\SupplierException;
@@ -97,6 +98,11 @@ class SupplierResource extends Resource
         } catch (SupplierException $e) {
             Notification::make()->title('No se pudo completar')->body($e->getMessage())->danger()->send();
         }
+    }
+
+    public static function getRelations(): array
+    {
+        return [ProductsRelationManager::class];
     }
 
     public static function getPages(): array

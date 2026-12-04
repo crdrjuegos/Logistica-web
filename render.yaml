@@ -1,0 +1,61 @@
+# Despliegue en Render (https://render.com): aplicación Docker + PostgreSQL.
+# Uso: Render > New > Blueprint > conectar el repositorio. Guía paso a paso: docs/render.md
+databases:
+  - name: wms-db
+    databaseName: wms
+    user: wms_owner
+    plan: free                # El plan gratuito de PostgreSQL EXPIRA a los 30 días (ver docs/render.md)
+    postgresMajorVersion: "17"
+
+services:
+  - type: web
+    name: wms
+    runtime: docker
+    plan: free                # Se duerme tras 15 minutos sin tráfico y tarda ~1 minuto en despertar
+    dockerfilePath: ./docker/Dockerfile
+    dockerContext: .
+    dockerCommand: sh /app/docker/render-entrypoint.sh
+    healthCheckPath: /up
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_NAME
+        value: CITY OFERTAS WMS
+      - key: APP_LOCALE
+        value: es
+      - key: APP_FALLBACK_LOCALE
+        value: es
+      - key: APP_KEY
+        sync: false           # Render la pide al crear: php artisan key:generate --show
+      - key: APP_URL
+        sync: false           # https://<su-servicio>.onrender.com
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: wms-db
+          property: connectionString
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: info
+      - key: HASH_DRIVER
+        value: argon2id
+      - key: WMS_ADMIN_USERNAME
+        sync: false
+      - key: WMS_ADMIN_EMAIL
+        sync: false
+      - key: WMS_ADMIN_PASSWORD
+        sync: false           # 12 o más caracteres

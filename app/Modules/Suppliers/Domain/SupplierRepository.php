@@ -24,4 +24,7 @@ interface SupplierRepository
 
     /** Deja a ningún proveedor como preferido para ese producto. */
     public function clearPreferred(int $productId): void;
+
+    /** Quita el vínculo entre el producto y el proveedor. Devuelve false si no existía. */
+    public function unlinkProduct(int $productId, int $supplierId): bool;
 }

@@ -77,4 +77,13 @@ final class InMemorySupplierRepository implements SupplierRepository
             }
         }
     }
+
+    public function unlinkProduct(int $productId, int $supplierId): bool
+    {
+        $key = $productId.':'.$supplierId;
+        $existed = isset($this->links[$key]);
+        unset($this->links[$key]);
+
+        return $existed;
+    }
 }

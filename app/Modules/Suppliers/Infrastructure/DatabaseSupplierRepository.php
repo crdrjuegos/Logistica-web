@@ -78,4 +78,9 @@ final class DatabaseSupplierRepository implements SupplierRepository
     {
         DB::table('product_suppliers')->where('product_id', $productId)->update(['is_preferred' => false]);
     }
+
+    public function unlinkProduct(int $productId, int $supplierId): bool
+    {
+        return DB::table('product_suppliers')->where('product_id', $productId)->where('supplier_id', $supplierId)->delete() > 0;
+    }
 }
